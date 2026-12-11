@@ -1,6 +1,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
+#include "taskmanager.h"
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -18,7 +18,7 @@ public:
 private slots:
 
 
-    void on_add_clicked();
+
 
 private:
     Ui::MainWindow *ui;

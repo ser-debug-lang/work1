@@ -2,13 +2,7 @@ QT       += core gui
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
-CONFIG += c++14
-
-# MSVC2015 + SDK 26100 兼容垫片
-win32-msvc* {
-    QMAKE_CXXFLAGS += /utf-8
-    QMAKE_CXXFLAGS += /FI $$PWD/msvc_compat.h
-}
+CONFIG += c++17
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -16,13 +10,24 @@ win32-msvc* {
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    taskmanager.cpp \
+    taskstorage.cpp
 
 HEADERS += \
-    mainwindow.h
+    mainwindow.h \
+    taskmanager.h \
+    taskstorage.h
 
 FORMS += \
-    mainwindow.ui
+    mainwindow.ui \
+    taskmanager.ui
+
+# MSVC2015 + new SDK compat and source encoding
+win32-msvc* {
+    QMAKE_CXXFLAGS += /utf-8
+    QMAKE_CXXFLAGS += /FI $$PWD/msvc_compat.h
+}
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
